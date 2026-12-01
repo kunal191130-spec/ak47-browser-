@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AK 47 — Search Without Limits</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F8F5F0;--charcoal:#1A1A1A;--gold:#C9A96E;--soft:#E8E2D9;--white:#fff}
+  *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--charcoal);overflow-x:hidden}
+  h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+  a{color:inherit;text-decoration:none}
+  ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 6%;background:rgba(248,245,240,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--soft)}
+  .logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;letter-spacing:2px}
+  .logo span{color:var(--gold)}
+  .links{display:flex;gap:30px;font-size:14px}
+  .links a{position:relative}
+  .links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1.5px;background:var(--gold);transition:width .35s}
+  .links a:hover::after{width:100%}
+  .btn{display:inline-block;padding:10px 24px;border-radius:40px;background:var(--charcoal);color:#fff;font-size:14px;border:none;cursor:pointer;position:relative;overflow:hidden;transition:.4s}
+  .btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:left .6s}
+  .btn:hover::before{left:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px -5px rgba(26,26,26,.35)}
+
+  /* HERO */
+  .hero{text-align:center;padding:90px 6% 60px;position:relative}
+  .badge{display:inline-block;padding:6px 18px;border:1px solid var(--gold);border-radius:30px;font-size:12px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;animation:float 5.5s ease-in-out infinite}
+  .hero h1{font-size:clamp(64px,12vw,150px);line-height:1;margin:26px 0 12px;background:linear-gradient(135deg,#1A1A1A 0%,#C9A96E 45%,#1A1A1A 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 5s linear infinite}
+  .hero p.sub{color:#6b665e;font-weight:300;font-size:18px;margin-bottom:44px}
+  @keyframes shine{0%{background-position:-200% center}100%{background-position:200% center}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  .fade{animation:fadeUp .9s cubic-bezier(.22,1,.36,1) both}
+  .d2{animation-delay:.15s}.d3{animation-delay:.3s}
+
+  /* SEARCH */
+  .search-wrap{max-width:780px;margin:0 auto}
+  .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .tab{padding:8px 18px;border-radius:30px;border:1px solid var(--soft);background:#fff;font-size:13px;cursor:pointer;transition:.3s;font-family:inherit}
+  .tab:hover{border-color:var(--gold)}
+  .tab.active{background:var(--charcoal);color:#fff;border-color:var(--charcoal)}
+  .bar{display:flex;align-items:center;background:#fff;border-radius:60px;padding:8px 8px 8px 24px;box-shadow:0 20px 50px -20px rgba(0,0,0,.2);border:1px solid var(--soft);transition:.4s}
+  .bar:focus-within{border-color:var(--gold);box-shadow:0 25px 60px -20px rgba(201,169,110,.5)}
+  .bar svg{flex:none;opacity:.5}
+  .bar input{flex:1;border:none;outline:none;padding:14px 14px;font-size:16px;font-family:inherit;background:transparent}
+  .bar select{border:none;background:var(--cream);border-radius:30px;padding:10px 14px;font-family:inherit;font-size:13px;margin-right:8px;outline:none;cursor:pointer}
+  .bar .btn{padding:14px 30px}
+  .hints{margin-top:18px;font-size:13px;color:#8a847a}
+  .hints a{margin:0 6px;border-bottom:1px dashed var(--gold);cursor:pointer}
+
+  /* SECTIONS */
+  section{padding:70px 6%}
+  .head{text-align:center;margin-bottom:44px}
+  .head small{letter-spacing:4px;color:var(--gold);text-transform:uppercase;font-size:12px}
+  .head h2{font-size:38px;margin-top:8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;max-width:1100px;margin:0 auto}
+
+  /* CARDS */
+  .card{background:#fff;border:1px solid transparent;border-radius:20px;padding:30px 22px;text-align:center;cursor:pointer;transition:transform .5s cubic-bezier(.23,1,.32,1),box-shadow .5s,border-color .4s}
+  .card:hover{transform:translateY(-12px) scale(1.02);box-shadow:0 30px 60px -15px rgba(0,0,0,.18);border-color:rgba(201,169,110,.4)}
+  .card .ico{font-size:38px;margin-bottom:14px;display:block}
+  .card h3{font-size:19px;margin-bottom:6px}
+  .card p{font-size:13px;color:#7b756c;font-weight:300}
+
+  .shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:18px;max-width:900px;margin:0 auto}
+  .sc{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 10px;border-radius:18px;transition:.35s;font-size:13px}
+  .sc:hover{background:#fff;transform:translateY(-6px);box-shadow:0 15px 30px -12px rgba(0,0,0,.15)}
+  .sc i{font-style:normal;width:56px;height:56px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:24px}
+
+  .dark{background:var(--charcoal);color:#fff}
+  .dark .head h2{color:#fff}
+  .trend{max-width:760px;margin:0 auto;display:flex;flex-direction:column}
+  .trend a{display:flex;align-items:center;gap:20px;padding:18px 8px;border-bottom:1px solid #333;transition:.3s}
+  .trend a:hover{padding-left:20px;color:var(--gold)}
+  .trend b{font-family:'Playfair Display',serif;font-size:26px;color:var(--gold);width:40px}
+
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;max-width:1000px;margin:0 auto;text-align:center}
+  .features h3{font-size:18px;margin:10px 0 6px}
+  .features p{font-size:13px;color:#7b756c;font-weight:300}
+
+  footer{background:var(--charcoal);color:#aaa;text-align:center;padding:40px 6%;font-size:13px;border-top:1px solid #333}
+  footer .logo{color:#fff;margin-bottom:10px;display:block}
+
+  @media(max-width:700px){.links{display:none}.bar select{display:none}.bar .btn{padding:12px 18px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">AK<span> 47</span></a>
+  <div class="links">
+    <a href="#home">Home</a><a href="#explore">Explore</a><a href="#shortcuts">Shortcuts</a><a href="#trending">Trending</a><a href="#features">Features</a>
+  </div>
+  <button class="btn">Sign In</button>
+</nav>
+
+<header class="hero" id="home">
+  <span class="badge fade">The Fast Browser</span>
+  <h1 class="fade d2">AK 47</h1>
+  <p class="sub fade d2">Search the whole internet — faster, cleaner, fearless.</p>
+
+  <div class="search-wrap fade d3">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-type="web">🌐 Web</button>
+      <button class="tab" data-type="images">🖼 Images</button>
+      <button class="tab" data-type="videos">🎬 Videos</button>
+      <button class="tab" data-type="news">📰 News</button>
+      <button class="tab" data-type="maps">📍 Maps</button>
+      <button class="tab" data-type="shopping">🛍 Shopping</button>
+      <button class="tab" data-type="academic">🎓 Academic</button>
+    </div>
+    <form class="bar" id="form">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="q" type="text" placeholder="Search anything with AK 47..." autocomplete="off" autofocus />
+      <select id="engine">
+        <option value="google">Google</option>
+        <option value="bing">Bing</option>
+        <option value="duck">DuckDuckGo</option>
+        <option value="yahoo">Yahoo</option>
+        <option value="tor">Tor (Onion)</option>
+      </select>
+      <button class="btn" type="submit">Search</button>
+    </form>
+    <div class="hints">Try: <a data-s="Latest tech news">Tech news</a><a data-s="Python tutorial">Python tutorial</a><a data-s="Best laptops 2026">Best laptops</a><a data-s="Weather today">Weather</a></div>
+  </div>
+</header>
+
+<section id="explore">
+  <div class="head"><small>Explore</small><h2>Every kind of search, one place</h2></div>
+  <div class="grid">
+    <div class="card" data-type="web"><span class="ico">🌐</span><h3>Web Search</h3><p>Pages, answers and articles from across the internet.</p></div>
+    <div class="card" data-type="images"><span class="ico">🖼</span><h3>Images</h3><p>Photos, wallpapers, illustrations and icons.</p></div>
+    <div class="card" data-type="videos"><span class="ico">🎬</span><h3>Videos</h3><p>Tutorials, music, movies and live streams.</p></div>
+    <div class="card" data-type="news"><span class="ico">📰</span><h3>News</h3><p>Breaking stories from trusted sources.</p></div>
+    <div class="card" data-type="maps"><span class="ico">📍</span><h3>Maps</h3><p>Places, directions and nearby services.</p></div>
+    <div class="card" data-type="shopping"><span class="ico">🛍</span><h3>Shopping</h3><p>Compare prices and find the best deals.</p></div>
+    <div class="card" data-type="academic"><span class="ico">🎓</span><h3>Academic</h3><p>Research papers, journals and study material.</p></div>
+    <div class="card" data-site="https://translate.google.com"><span class="ico">🈯</span><h3>Translate</h3><p>Translate text and pages in 100+ languages.</p></div>
+  </div>
+</section>
+
+<section id="shortcuts" style="background:var(--soft)">
+  <div class="head"><small>Quick Access</small><h2>Your favourite sites</h2></div>
+  <div class="shortcuts">
+    <a class="sc" href="https://www.youtube.com" target="_blank"><i>▶️</i>YouTube</a>
+    <a class="sc" href="https://mail.google.com" target="_blank"><i>✉️</i>Gmail</a>
+    <a class="sc" href="https://github.com" target="_blank"><i>💻</i>GitHub</a>
+    <a class="sc" href="https://www.wikipedia.org" target="_blank"><i>📚</i>Wikipedia</a>
+    <a class="sc" href="https://www.instagram.com" target="_blank"><i>📸</i>Instagram</a>
+    <a class="sc" href="https://www.amazon.in" target="_blank"><i>📦</i>Amazon</a>
+    <a class="sc" href="https://www.linkedin.com" target="_blank"><i>💼</i>LinkedIn</a>
+    <a class="sc" href="https://chat.openai.com" target="_blank"><i>🤖</i>AI Chat</a>
+  </div>
+</section>
+
+<section class="dark" id="trending">
+  <div class="head"><small>Trending</small><h2>What the world is searching</h2></div>
+  <div class="trend">
+    <a href="#" data-s="Artificial intelligence"><b>01</b>Artificial Intelligence</a>
+    <a href="#" data-s="Cricket live score"><b>02</b>Cricket Live Score</a>
+    <a href="#" data-s="Space exploration"><b>03</b>Space Exploration</a>
+    <a href="#" data-s="Stock market today"><b>04</b>Stock Market Today</a>
+    <a href="#" data-s="Web development roadmap"><b>05</b>Web Development Roadmap</a>
+  </div>
+</section>
+
+<section id="features">
+  <div class="head"><small>Why AK 47</small><h2>Built for speed and privacy</h2></div>
+  <div class="features">
+    <div><span style="font-size:36px">⚡</span><h3>Lightning Fast</h3><p>Results delivered in a blink, with a clean, distraction-free layout.</p></div>
+    <div><span style="font-size:36px">🔒</span><h3>Private by Design</h3><p>Choose privacy-first engines like DuckDuckGo in one click.</p></div>
+    <div><span style="font-size:36px">🎯</span><h3>Precise Filters</h3><p>Switch between web, images, videos, news and more instantly.</p></div>
+  </div>
+</section>
+
+<footer>
+  <span class="logo">AK<span style="color:var(--gold)"> 47</span></span>
+  © 2026 AK 47 Browser · College Project · Frontend Interface
+</footer>
+
+<script>
+  let type = 'web';
+  const q = document.getElementById('q'), engine = document.getElementById('engine');
+
+  function setType(t){
+    type = t;
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.type === t));
+  }
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => setType(b.dataset.type));
+
+  function url(term){
+    const e = engine.value, s = encodeURIComponent(term);
+    if(type === 'maps') return 'https://www.google.com/maps/search/' + s;
+    if(type === 'shopping') return 'https://www.google.com/search?tbm=shop&q=' + s;
+    if(type === 'academic') return 'https://scholar.google.com/scholar?q=' + s;
+    const m = {
+      google:{web:'https://www.google.com/search?q=',images:'https://www.google.com/search?tbm=isch&q=',videos:'https://www.google.com/search?tbm=vid&q=',news:'https://www.google.com/search?tbm=nws&q='},
+      bing:{web:'https://www.bing.com/search?q=',images:'https://www.bing.com/images/search?q=',videos:'https://www.bing.com/videos/search?q=',news:'https://www.bing.com/news/search?q='},
+      duck:{web:'https://duckduckgo.com/?q=',images:'https://duckduckgo.com/?iax=images&ia=images&q=',videos:'https://duckduckgo.com/?iax=videos&ia=videos&q=',news:'https://duckduckgo.com/?iar=news&ia=news&q='},
+      tor:{web:'https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/?q=',images:'https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/?iax=images&ia=images&q=',videos:'https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/?iax=videos&ia=videos&q=',news:'https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/?iar=news&ia=news&q='},
+      yahoo:{web:'https://search.yahoo.com/search?p=',images:'https://images.search.yahoo.com/search/images?p=',videos:'https://video.search.yahoo.com/search/video?p=',news:'https://news.search.yahoo.com/search?p='}
+    };
+    return m[e][type] + s;
+  }
+  function go(term){ if(term.trim()) window.open(url(term), '_blank'); }
+
+  engine.onchange = () => {
+    if(engine.value === 'tor') alert('Tor (Onion) results open only inside the Tor Browser. Maps, Shopping and Academic still use Google.');
+  };
+
+  document.getElementById('form').onsubmit = ev => { ev.preventDefault(); go(q.value); };
+
+  document.querySelectorAll('[data-s]').forEach(el => el.onclick = ev => { ev.preventDefault(); q.value = el.dataset.s; go(el.dataset.s); });
+
+  document.querySelectorAll('.card').forEach(c => c.onclick = () => {
+    if(c.dataset.site) return window.open(c.dataset.site, '_blank');
+    setType(c.dataset.type);
+    window.scrollTo({top:0, behavior:'smooth'});
+    q.focus();
+  });
+</script>
+</body>
+</html>
